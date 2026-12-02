@@ -530,6 +530,19 @@ def admin_user_company(user_id):
     return redirect(url_for("admin_users"))
 
 
+@app.route("/admin/users/<int:user_id>/password", methods=["POST"])
+@admin_required
+def admin_user_password(user_id):
+    user = db().get(User, user_id)
+    if not user:
+        abort(404)
+    new_password = (request.form.get("password") or "").strip() or secrets.token_urlsafe(8)
+    user.password_hash = generate_password_hash(new_password)
+    db().commit()
+    flash(f"Yangi parol: {new_password} — foydalanuvchiga yuboring.", "success")
+    return redirect(url_for("admin_users"))
+
+
 @app.route("/admin/users/<int:user_id>/delete", methods=["POST"])
 @admin_required
 def admin_user_delete(user_id):

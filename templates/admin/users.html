@@ -36,6 +36,10 @@
                 {% endfor %}
               </select>
             </form>
+            <form method="post" action="{{ url_for('admin_user_password', user_id=u.id) }}" style="display:flex;gap:6px">
+              <input name="password" placeholder="Yangi parol" style="width:110px;padding:6px;font-size:12px" required>
+              <button class="btn small secondary" type="submit">Parol tiklash</button>
+            </form>
             <form method="post" action="{{ url_for('admin_user_delete', user_id=u.id) }}" onsubmit="return confirm('Foydalanuvchini o‘chirish?')">
               <button class="btn small danger">O‘chirish</button>
             </form>
