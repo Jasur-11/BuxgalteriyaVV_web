@@ -2,7 +2,10 @@
 {% block title %}Dorilar{% endblock %}
 {% block content %}
 <div class="card">
-  <h1>💊 {{ companies[company] }} dorilari</h1>
+  <div class="eyebrow">Katalog</div>
+  <h1>{{ companies[company] }}</h1>
+  <p class="muted">Dorilar ro‘yxati va narxlari</p>
+  <div class="divider"></div>
   {% if drugs %}
     <table>
       <thead><tr><th>Nomi</th><th>Birligi</th><th>Narxi</th></tr></thead>
@@ -17,8 +20,8 @@
       </tbody>
     </table>
   {% else %}
-    <p class="muted">Bu kompaniya uchun dorilar ro‘yxati bo‘sh.</p>
+    <div class="flash warning">Bu kompaniya uchun dorilar ro‘yxati hali to‘ldirilmagan.</div>
   {% endif %}
-  <a class="btn secondary" href="{{ url_for('dorilar') }}">Orqaga</a>
+  <a class="btn ghost" href="{{ url_for('dorilar') }}">Boshqa kompaniya</a>
 </div>
 {% endblock %}

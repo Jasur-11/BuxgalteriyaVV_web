@@ -2,14 +2,17 @@
 {% block title %}Kirish{% endblock %}
 {% block content %}
 <div class="card">
-  <h1>Tizimga kirish</h1>
+  <div class="eyebrow">Tizimga kirish</div>
+  <h1>Xush kelibsiz</h1>
+  <p class="muted">Ro‘yxatdan o‘tgan telefon raqamingiz va parolingiz bilan kiring.</p>
   <form method="post">
     <label>Telefon raqami</label>
-    <input name="phone" required placeholder="+998 90 123 45 67">
+    <input name="phone" required placeholder="+998 90 123 45 67" autocomplete="tel">
     <label>Parol</label>
-    <input name="password" type="password" required>
-    <button type="submit">Kirish</button>
+    <input name="password" type="password" required autocomplete="current-password">
+    <button class="btn" type="submit">Kirish</button>
   </form>
-  <p class="muted">Hali ro‘yxatdan o‘tmaganmisiz? <a href="{{ url_for('register') }}">Ro‘yxatdan o‘ting</a></p>
+  <div class="divider"></div>
+  <p class="muted">Hali hisobingiz yo‘qmi? <a href="{{ url_for('register') }}">Ro‘yxatdan o‘ting</a></p>
 </div>
 {% endblock %}

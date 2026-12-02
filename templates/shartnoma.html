@@ -2,11 +2,13 @@
 {% block title %}Shartnoma yaratish{% endblock %}
 {% block content %}
 <div class="card">
-  <h1>📄 Shartnoma yaratish</h1>
-  <p class="muted">Raqam va sana avtomatik qo‘yiladi (admin sozlamalariga qarab).</p>
+  <div class="eyebrow">Yangi hujjat</div>
+  <h1>Shartnoma</h1>
+  <p class="muted">Raqam va sana admin sozlamalariga muvofiq avtomatik qo‘yiladi.</p>
+  <div class="divider"></div>
   <form method="post">
     <label>Kompaniya</label>
-    <select name="company" id="company" required>
+    <select name="company" required>
       {% for key, name in companies.items() %}
         <option value="{{ key }}" {% if key == company %}selected{% endif %}>{{ name }}</option>
       {% endfor %}
@@ -15,11 +17,11 @@
       <div><label>Raqam</label><input value="{{ number }}" disabled></div>
       <div><label>Sana</label><input value="{{ date }}" disabled></div>
     </div>
-    <label>🏢 Firma nomi</label>
-    <input name="firma" required>
-    <label>🔢 STIR (INN)</label>
-    <input name="inn" required>
-    <button type="submit">✅ Yaratish va yuklab olish</button>
+    <label>Firma nomi</label>
+    <input name="firma" required placeholder="Masalan: O‘zbek Savdo MChJ">
+    <label>STIR / INN</label>
+    <input name="inn" required placeholder="Masalan: 123456789">
+    <button class="btn" type="submit">Hujjatni yaratish</button>
   </form>
 </div>
 {% endblock %}

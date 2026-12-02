@@ -2,26 +2,34 @@
 {% block title %}Spetsifikatsiya yaratish{% endblock %}
 {% block content %}
 <div class="card">
-  <h1>📊 Spetsifikatsiya yaratish</h1>
-  <form method="post" id="specForm">
+  <div class="eyebrow">Yangi hujjat</div>
+  <h1>Spetsifikatsiya</h1>
+  <p class="muted">Kompaniya va miqdorni tanlang — hujjat tayyor bo‘ladi.</p>
+  <div class="divider"></div>
+  <form method="post">
     <label>Kompaniya</label>
     <select name="company" required onchange="location.href='{{ url_for('spetsifikatsiya') }}?company='+this.value">
       {% for key, name in companies.items() %}
         <option value="{{ key }}" {% if key == company %}selected{% endif %}>{{ name }}</option>
       {% endfor %}
     </select>
-    <h3>Dorilar</h3>
     {% if drugs %}
-      {% for d in drugs %}
-        <div class="row" style="align-items:center;border-bottom:1px solid #edf0f5;padding:8px 0">
-          <div style="flex:3">{{ d.name }}</div>
-          <div style="flex:2" class="muted">{{ '{:,.0f}'.format(d.price).replace(',', ' ') }} so‘m / {{ d.unit }}</div>
-          <div style="flex:1"><input type="number" step="any" min="0" name="qty_{{ d.id }}" placeholder="0" style="padding:8px"></div>
-        </div>
-      {% endfor %}
-      <button type="submit">✅ Yaratish va yuklab olish</button>
+      <h3>Dorilar</h3>
+      <table>
+        <thead><tr><th>Nomi</th><th>Narxi</th><th>Miqdor</th></tr></thead>
+        <tbody>
+        {% for d in drugs %}
+          <tr>
+            <td>{{ d.name }}<div class="muted">{{ d.unit }}</div></td>
+            <td>{{ '{:,.0f}'.format(d.price).replace(',', ' ') }}</td>
+            <td><input type="number" step="any" min="0" name="qty_{{ d.id }}" placeholder="0" style="padding:8px"></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      <button class="btn" type="submit">Hujjatni yaratish</button>
     {% else %}
-      <p class="muted">Bu kompaniya uchun dorilar yo‘q. Avval admin paneldan qo‘shing.</p>
+      <div class="flash warning">Bu kompaniya uchun dorilar ro‘yxati bo‘sh.</div>
     {% endif %}
   </form>
 </div>

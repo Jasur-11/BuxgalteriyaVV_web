@@ -1,13 +1,16 @@
-{% extends "base.html" %}
+{% extends "admin/base_admin.html" %}
 {% block title %}Sozlamalar{% endblock %}
+{% block crumb %}Sozlamalar{% endblock %}
 {% block content %}
 <div class="card">
-  <h1>⚙️ Sozlamalar</h1>
-  <div class="actions">
+  <div class="eyebrow">Hujjat qoidalari</div>
+  <h1>Sozlamalar</h1>
+  <div class="actions" style="margin:14px 0">
     {% for key, name in companies.items() %}
       <a class="btn small secondary" href="{{ url_for('admin_settings', company=key) }}">{{ name }}</a>
     {% endfor %}
   </div>
+  <div class="divider"></div>
   <h2>{{ companies[company] }}</h2>
   <form method="post">
     <label>Shartnoma raqami (masalan: 190/26)</label>
@@ -16,8 +19,8 @@
     <input name="spek" type="number" value="{{ spek_number }}" required>
     <label>Shartnoma sanasi</label>
     <input name="date_mode" value="{{ date_mode }}" placeholder="auto yoki DD.MM.YYYY" required>
-    <p class="muted">"auto" — bugungi kun, yoki aniq sana (masalan: 24.09.2026).</p>
-    <button type="submit">Saqlash</button>
+    <p class="muted">"auto" — bugungi kun, yoki aniq sana (DD.MM.YYYY).</p>
+    <button class="btn" type="submit">Saqlash</button>
   </form>
 </div>
 {% endblock %}

@@ -1,16 +1,19 @@
-{% extends "base.html" %}
+{% extends "admin/base_admin.html" %}
 {% block title %}Foydalanuvchilar{% endblock %}
+{% block crumb %}Foydalanuvchilar{% endblock %}
 {% block content %}
 <div class="card">
-  <h1>👥 Foydalanuvchilar</h1>
-  <div class="actions">
+  <div class="eyebrow">Ro‘yxat</div>
+  <h1>Foydalanuvchilar</h1>
+  <div class="actions" style="margin:14px 0">
     <a class="btn small secondary" href="{{ url_for('admin_users') }}">Hammasi</a>
     <a class="btn small secondary" href="{{ url_for('admin_users', status='pending') }}">Kutilmoqda</a>
     <a class="btn small secondary" href="{{ url_for('admin_users', status='approved') }}">Tasdiqlangan</a>
     <a class="btn small secondary" href="{{ url_for('admin_users', status='rejected') }}">Rad etilgan</a>
   </div>
+  <div class="admin-table-wrap">
   <table>
-    <thead><tr><th>Foydalanuvchi</th><th>Telefon</th><th>Kompaniya</th><th>Holat</th><th></th></tr></thead>
+    <thead><tr><th>Foydalanuvchi</th><th>Telefon</th><th>Kompaniya</th><th>Holat</th><th>Amallar</th></tr></thead>
     <tbody>
     {% for u in users %}
       <tr>
@@ -21,20 +24,20 @@
         <td>
           <div class="actions">
             <form method="post" action="{{ url_for('admin_user_status', user_id=u.id, status='approved') }}">
-              <input type="hidden" name="back" value="{{ status }}"><button class="btn small">✅</button>
+              <input type="hidden" name="back" value="{{ status }}"><button class="btn small">Tasdiqlash</button>
             </form>
             <form method="post" action="{{ url_for('admin_user_status', user_id=u.id, status='rejected') }}">
-              <input type="hidden" name="back" value="{{ status }}"><button class="btn small danger">❌</button>
+              <input type="hidden" name="back" value="{{ status }}"><button class="btn small danger">Rad etish</button>
             </form>
             <form method="post" action="{{ url_for('admin_user_company', user_id=u.id) }}">
-              <select name="company" onchange="this.form.submit()" style="padding:6px;font-size:12px">
+              <select name="company" onchange="this.form.submit()" style="width:auto;padding:6px;font-size:12px">
                 {% for key, name in companies.items() %}
                   <option value="{{ key }}" {% if key == u.company %}selected{% endif %}>{{ key }}</option>
                 {% endfor %}
               </select>
             </form>
-            <form method="post" action="{{ url_for('admin_user_delete', user_id=u.id) }}" onsubmit="return confirm('O‘chirilsinmi?')">
-              <button class="btn small danger">🗑</button>
+            <form method="post" action="{{ url_for('admin_user_delete', user_id=u.id) }}" onsubmit="return confirm('Foydalanuvchini o‘chirish?')">
+              <button class="btn small danger">O‘chirish</button>
             </form>
           </div>
         </td>
@@ -44,5 +47,6 @@
     {% endfor %}
     </tbody>
   </table>
+  </div>
 </div>
 {% endblock %}

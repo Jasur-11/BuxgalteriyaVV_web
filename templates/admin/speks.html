@@ -1,10 +1,13 @@
-{% extends "base.html" %}
+{% extends "admin/base_admin.html" %}
 {% block title %}Spetsifikatsiyalar{% endblock %}
+{% block crumb %}Spetsifikatsiyalar{% endblock %}
 {% block content %}
 <div class="card">
-  <h1>📊 Spetsifikatsiyalar</h1>
+  <div class="eyebrow">Arxiv</div>
+  <h1>Spetsifikatsiyalar</h1>
+  <div class="admin-table-wrap" style="margin-top:14px">
   <table>
-    <thead><tr><th>№</th><th>Kompaniya</th><th>Foydalanuvchi</th><th>Jami</th><th>PDF</th></tr></thead>
+    <thead><tr><th>Raqam</th><th>Kompaniya</th><th>Foydalanuvchi</th><th>Jami</th><th>PDF</th></tr></thead>
     <tbody>
     {% for s in speks %}
       <tr>
@@ -12,12 +15,13 @@
         <td>{{ companies[s.company] }}</td>
         <td>{{ s.user_name }}</td>
         <td>{{ '{:,.0f}'.format(s.total).replace(',', ' ') }}</td>
-        <td><a href="{{ url_for('download_spek', spek_id=s.id) }}">⬇️</a></td>
+        <td><a class="btn small secondary" href="{{ url_for('download_spek', spek_id=s.id) }}">Yuklab olish</a></td>
       </tr>
     {% else %}
       <tr><td colspan="5" class="muted">Spetsifikatsiya yo‘q.</td></tr>
     {% endfor %}
     </tbody>
   </table>
+  </div>
 </div>
 {% endblock %}

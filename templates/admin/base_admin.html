@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/static/icon-192.png">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <title>{% block title %}Admin panel{% endblock %} · BuxgalteriyaVV</title>
+</head>
+<body class="admin-shell">
+<aside class="sidebar">
+  <div class="logo">Buxgalteriya<span>VV</span></div>
+  <a href="{{ url_for('admin_dashboard') }}" class="{{ 'active' if request.endpoint == 'admin_dashboard' else '' }}">Umumiy ko‘rinish</a>
+  <a href="{{ url_for('admin_users') }}" class="{{ 'active' if request.endpoint in ['admin_users','admin_user_status','admin_user_company','admin_user_delete'] else '' }}">Foydalanuvchilar</a>
+  <a href="{{ url_for('admin_drugs') }}" class="{{ 'active' if request.endpoint in ['admin_drugs','admin_drug_form','admin_drug_delete'] else '' }}">Dorilar</a>
+  <a href="{{ url_for('admin_settings') }}" class="{{ 'active' if request.endpoint == 'admin_settings' else '' }}">Sozlamalar</a>
+  <a href="{{ url_for('admin_contracts') }}" class="{{ 'active' if request.endpoint == 'admin_contracts' else '' }}">Shartnomalar</a>
+  <a href="{{ url_for('admin_speks') }}" class="{{ 'active' if request.endpoint == 'admin_speks' else '' }}">Spetsifikatsiyalar</a>
+  <a href="{{ url_for('index') }}">Ilovaga qaytish</a>
+  <a class="logout" href="{{ url_for('admin_logout') }}">Chiqish</a>
+</aside>
+
+<div class="admin-content">
+  <header class="admin-topbar">
+    <div class="crumb">Boshqaruv paneli / {% block crumb %}Umumiy ko‘rinish{% endblock %}</div>
+    <div class="muted">Administrator</div>
+  </header>
+  <main class="admin-body">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for cat, msg in messages %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+</body>
+</html>

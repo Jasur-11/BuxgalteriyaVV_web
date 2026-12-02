@@ -1,13 +1,33 @@
 {% extends "base.html" %}
-{% block title %}Menyu{% endblock %}
+{% block title %}Bosh sahifa{% endblock %}
 {% block content %}
 <div class="card">
-  <h1>Asosiy menyu</h1>
-  <p class="muted">{{ user.first_name }} {{ user.last_name }} · {{ companies[user.company] }}</p>
+  <div class="eyebrow">Ish maydoni</div>
+  <h1>{{ user.first_name }} {{ user.last_name }}</h1>
+  <p class="muted">{{ companies[user.company] }} · hisob tasdiqlangan</p>
 </div>
-<div class="menu-grid">
-  <a href="{{ url_for('shartnoma') }}"><span>📄</span> Shartnoma yaratish</a>
-  <a href="{{ url_for('spetsifikatsiya') }}"><span>📊</span> Spetsifikatsiya yaratish</a>
-  <a href="{{ url_for('dorilar') }}"><span>💊</span> Dorilar</a>
+
+<div class="menu-list">
+  <a class="menu-item" href="{{ url_for('shartnoma') }}">
+    <div style="display:flex;align-items:center;gap:12px">
+      <div class="icon-tile"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div>
+      <div><div class="title">Shartnoma yaratish</div><div class="desc">Raqam va sana avtomatik qo‘yiladi</div></div>
+    </div>
+    <span class="arrow">›</span>
+  </a>
+  <a class="menu-item" href="{{ url_for('spetsifikatsiya') }}">
+    <div style="display:flex;align-items:center;gap:12px">
+      <div class="icon-tile"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h16M4 20h10"/><circle cx="18" cy="19" r="2"/></svg></div>
+      <div><div class="title">Spetsifikatsiya yaratish</div><div class="desc">Dorilar va miqdorlar asosida hujjat</div></div>
+    </div>
+    <span class="arrow">›</span>
+  </a>
+  <a class="menu-item" href="{{ url_for('dorilar') }}">
+    <div style="display:flex;align-items:center;gap:12px">
+      <div class="icon-tile"><svg viewBox="0 0 24 24"><path d="M10.5 20.5a5 5 0 0 1-7-7l7-7a5 5 0 0 1 7 7z"/><path d="M8 8l8 8"/></svg></div>
+      <div><div class="title">Dorilar ro‘yxati</div><div class="desc">Kompaniya bo‘yicha narxlar</div></div>
+    </div>
+    <span class="arrow">›</span>
+  </a>
 </div>
 {% endblock %}

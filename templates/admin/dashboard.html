@@ -1,23 +1,27 @@
-{% extends "base.html" %}
-{% block title %}Admin panel{% endblock %}
+{% extends "admin/base_admin.html" %}
+{% block title %}Umumiy ko‘rinish{% endblock %}
+{% block crumb %}Umumiy ko‘rinish{% endblock %}
 {% block content %}
 <div class="card">
-  <h1>👨‍💼 Admin panel</h1>
-  <div class="row">
-    <div class="card"><h3>{{ counts.get('pending', 0) }}</h3><p class="muted">⏳ Kutilmoqda</p></div>
-    <div class="card"><h3>{{ counts.get('approved', 0) }}</h3><p class="muted">✅ Tasdiqlangan</p></div>
-    <div class="card"><h3>{{ counts.get('rejected', 0) }}</h3><p class="muted">❌ Rad etilgan</p></div>
-  </div>
-  <div class="row">
-    <div class="card"><h3>{{ contracts }}</h3><p class="muted">📄 Shartnoma</p></div>
-    <div class="card"><h3>{{ speks }}</h3><p class="muted">📊 Spetsifikatsiya</p></div>
-  </div>
+  <div class="eyebrow">Boshqaruv paneli</div>
+  <h1>Tizim holati</h1>
+  <p class="muted">Foydalanuvchilar va hujjatlar bo‘yicha qisqa ko‘rsatkichlar.</p>
 </div>
-<div class="menu-grid">
-  <a href="{{ url_for('admin_users') }}"><span>👥</span> Foydalanuvchilar</a>
-  <a href="{{ url_for('admin_drugs') }}"><span>💊</span> Dorilar</a>
-  <a href="{{ url_for('admin_settings') }}"><span>⚙️</span> Sozlamalar</a>
-  <a href="{{ url_for('admin_contracts') }}"><span>📄</span> Shartnomalar</a>
-  <a href="{{ url_for('admin_speks') }}"><span>📊</span> Spetsifikatsiyalar</a>
+
+<div class="admin-grid">
+  <div class="card"><div class="muted">Kutilmoqda</div><b>{{ counts.get('pending', 0) }}</b></div>
+  <div class="card"><div class="muted">Tasdiqlangan</div><b>{{ counts.get('approved', 0) }}</b></div>
+  <div class="card"><div class="muted">Rad etilgan</div><b>{{ counts.get('rejected', 0) }}</b></div>
+  <div class="card"><div class="muted">Shartnomalar</div><b>{{ contracts }}</b></div>
+  <div class="card"><div class="muted">Spetsifikatsiyalar</div><b>{{ speks }}</b></div>
+</div>
+
+<div class="card" style="margin-top:14px">
+  <h2>Bo‘limlar</h2>
+  <div class="menu-list">
+    <a class="menu-item" href="{{ url_for('admin_users') }}"><div><div class="title">Foydalanuvchilar</div><div class="desc">Arizalarni ko‘rib chiqish va tasdiqlash</div></div><span class="arrow">›</span></a>
+    <a class="menu-item" href="{{ url_for('admin_drugs') }}"><div><div class="title">Dorilar</div><div class="desc">Katalog va narxlarni boshqarish</div></div><span class="arrow">›</span></a>
+    <a class="menu-item" href="{{ url_for('admin_settings') }}"><div><div class="title">Sozlamalar</div><div class="desc">Raqamlar va sana qoidalari</div></div><span class="arrow">›</span></a>
+  </div>
 </div>
 {% endblock %}

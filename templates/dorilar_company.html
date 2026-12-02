@@ -2,9 +2,16 @@
 {% block title %}Dorilar{% endblock %}
 {% block content %}
 <div class="card">
-  <h1>🏢 Qaysi kompaniya dorilarini ko‘rasiz?</h1>
-  {% for key, name in companies.items() %}
-    <a class="btn secondary" href="{{ url_for('dorilar_company', company=key) }}">{{ name }}</a>
-  {% endfor %}
+  <div class="eyebrow">Katalog</div>
+  <h1>Kompaniyani tanlang</h1>
+  <p class="muted">Dorilar ro‘yxati va narxlari kompaniyaga qarab farqlanadi.</p>
+  <div class="menu-list">
+    {% for key, name in companies.items() %}
+      <a class="menu-item" href="{{ url_for('dorilar_company', company=key) }}">
+        <div><div class="title">{{ name }}</div><div class="desc">Dorilar ro‘yxatini ko‘rish</div></div>
+        <span class="arrow">›</span>
+      </a>
+    {% endfor %}
+  </div>
 </div>
 {% endblock %}

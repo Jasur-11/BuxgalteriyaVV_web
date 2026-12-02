@@ -2,10 +2,12 @@
 {% block title %}Bosh sahifa{% endblock %}
 {% block content %}
 <div class="card">
-  <h1>Assalomu alaykum 👋</h1>
-  <p>BuxgalteriyaVV tizimiga xush kelibsiz. Bu yerdan shartnoma va spetsifikatsiya hujjatlarini yaratishingiz, dorilar ro‘yxatini ko‘rishingiz mumkin.</p>
-  <p class="muted">Ro‘yxatdan o‘tgandan so‘ng administrator tasdiqlaguncha kutishingiz kerak — xuddi Telegram botdagidek.</p>
+  <div class="eyebrow">Ish maydoni</div>
+  <h1>Hujjatlaringiz tartibda</h1>
+  <p class="lead">Shartnoma va spetsifikatsiyalarni tayyorlash, dorilar ro‘yxatini ko‘rish — barchasi bir joyda. Telefonga o‘rnatib, istalgan joydan foydalaning.</p>
+  <div class="divider"></div>
+  <p class="muted">Tizimga kirish uchun avval ro‘yxatdan o‘ting. Arizangiz administrator tomonidan tasdiqlanishi kerak.</p>
   <a class="btn" href="{{ url_for('register') }}">Ro‘yxatdan o‘tish</a>
-  <a class="btn secondary" href="{{ url_for('login') }}">Tizimga kirish</a>
+  <a class="btn ghost" href="{{ url_for('login') }}">Tizimga kirish</a>
 </div>
 {% endblock %}

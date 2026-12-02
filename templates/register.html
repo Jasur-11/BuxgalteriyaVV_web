@@ -2,13 +2,16 @@
 {% block title %}Ro‘yxatdan o‘tish · {{ step }}/4{% endblock %}
 {% block content %}
 <div class="card">
-  <h1>Ro‘yxatdan o‘tish ({{ step }}/4)</h1>
-  <div class="muted" style="margin-bottom:14px">
-    {% for i in range(1,5) %}{% if i <= step %}●{% else %}○{% endif %} {% endfor %}
+  <div class="eyebrow">Ro‘yxatdan o‘tish · {{ step }}/4</div>
+  <h1>
+    {% if step == 1 %}Kompaniya va til{% elif step == 2 %}Shaxsiy ma’lumotlar{% elif step == 3 %}Aloqa va parol{% else %}Ma’lumotlarni tasdiqlang{% endif %}
+  </h1>
+  <div class="muted" style="letter-spacing:3px;margin-bottom:6px">
+    {% for i in range(1,5) %}{% if i <= step %}▰{% else %}▱{% endif %} {% endfor %}
   </div>
   <form method="post">
     {% if step == 1 %}
-      <label>🏢 Qaysi kompaniya uchun ishlaysiz?</label>
+      <label>Kompaniya</label>
       <select name="company" required>
         <option value="">— tanlang —</option>
         {% for key, name in companies.items() %}
@@ -22,26 +25,27 @@
       </select>
 
     {% elif step == 2 %}
-      <label>👤 Ismingiz</label>
+      <label>Ism</label>
       <input name="first_name" value="{{ data.first_name or '' }}" required>
-      <label>👤 Familiyangiz</label>
+      <label>Familiya</label>
       <input name="last_name" value="{{ data.last_name or '' }}" required>
 
     {% elif step == 3 %}
-      <label>📞 Telefon raqamingiz</label>
+      <label>Telefon raqami</label>
       <input name="phone" value="{{ data.phone or '' }}" required placeholder="+998 90 123 45 67">
-      <label>🔒 Parol (kamida 4 belgi)</label>
+      <label>Parol (kamida 4 belgi)</label>
       <input name="password" type="password" required>
 
     {% elif step == 4 %}
-      <label>📍 Viloyatingiz</label>
+      <label>Viloyat</label>
       <select name="region" required>
         <option value="">— tanlang —</option>
         {% for r in regions[data.language or 'uz'] %}
           <option value="{{ r }}">{{ r }}</option>
         {% endfor %}
       </select>
-      <h3>Tekshiring</h3>
+      <div class="divider"></div>
+      <h3>Tasdiqlash</h3>
       <p class="muted">
         Kompaniya: <b>{{ companies[data.company] }}</b><br>
         Ism: <b>{{ data.first_name }}</b><br>
@@ -50,7 +54,7 @@
       </p>
     {% endif %}
 
-    <button type="submit">{% if step == 4 %}✅ Yuborish{% else %}Keyingisi{% endif %}</button>
+    <button class="btn" type="submit">{% if step == 4 %}Arizani yuborish{% else %}Davom etish{% endif %}</button>
   </form>
 </div>
 {% endblock %}

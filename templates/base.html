@@ -2,28 +2,33 @@
 <html lang="uz">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  <title>{% block title %}BuxgalteriyaVV{% endblock %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/static/icon-192.png">
+  <link rel="apple-touch-icon" href="/static/icon-192.png">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <title>{% block title %}BuxgalteriyaVV{% endblock %}</title>
 </head>
 <body>
-<header class="topbar">
-  <a class="brand" href="{{ url_for('index') }}">📊 BuxgalteriyaVV</a>
+<header class="app-header">
+  <div>
+    <div class="brand">Buxgalteriya<span style="color:#7dd3fc">VV</span></div>
+    <div class="sub">Hujjatlar ish maydoni</div>
+  </div>
   <nav>
+    <button class="install-btn" id="installBtn" type="button">O‘rnatish</button>
     {% if current_user %}
-      <a href="{{ url_for('menu') }}">Menyu</a>
       <a href="{{ url_for('logout') }}">Chiqish</a>
     {% elif is_admin %}
       <a href="{{ url_for('admin_dashboard') }}">Admin</a>
-      <a href="{{ url_for('admin_logout') }}">Chiqish</a>
-    {% else %}
-      <a href="{{ url_for('login') }}">Kirish</a>
-      <a class="primary" href="{{ url_for('register') }}">Ro‘yxatdan o‘tish</a>
     {% endif %}
   </nav>
 </header>
 
-<main class="container">
+<main class="app-main">
   {% with messages = get_flashed_messages(with_categories=true) %}
     {% if messages %}
       {% for cat, msg in messages %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
@@ -32,6 +37,46 @@
   {% block content %}{% endblock %}
 </main>
 
-<footer class="footer">BuxgalteriyaVV web ilovasi · Telegram bot bilan bir xil tizim</footer>
+{% if current_user %}
+<nav class="tabbar" aria-label="Asosiy navigatsiya">
+  <a href="{{ url_for('menu') }}" class="{{ 'active' if request.endpoint == 'menu' else '' }}">
+    <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg>
+    <span>Bosh sahifa</span>
+  </a>
+  <a href="{{ url_for('shartnoma') }}" class="{{ 'active' if request.endpoint == 'shartnoma' else '' }}">
+    <svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>
+    <span>Shartnoma</span>
+  </a>
+  <a href="{{ url_for('spetsifikatsiya') }}" class="{{ 'active' if request.endpoint == 'spetsifikatsiya' else '' }}">
+    <svg viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h16M4 20h10"/><circle cx="18" cy="19" r="2"/></svg>
+    <span>Spetsifikatsiya</span>
+  </a>
+  <a href="{{ url_for('dorilar') }}" class="{{ 'active' if request.endpoint in ['dorilar','dorilar_company'] else '' }}">
+    <svg viewBox="0 0 24 24"><path d="M10.5 20.5a5 5 0 0 1-7-7l7-7a5 5 0 0 1 7 7z"/><path d="M8 8l8 8"/></svg>
+    <span>Dorilar</span>
+  </a>
+</nav>
+{% endif %}
+
+<div class="footer">BuxgalteriyaVV · xavfsiz hujjat aylanishi</div>
+
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js').catch(function(){});
+}
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', function(e) {
+  e.preventDefault(); deferredPrompt = e;
+  var btn = document.getElementById('installBtn');
+  if (btn) btn.style.display = 'inline-block';
+});
+document.getElementById('installBtn')?.addEventListener('click', async function() {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  this.style.display = 'none';
+});
+</script>
 </body>
 </html>

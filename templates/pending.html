@@ -1,11 +1,13 @@
 {% extends "base.html" %}
-{% block title %}Kutilmoqda{% endblock %}
+{% block title %}Ariza ko‘rib chiqilmoqda{% endblock %}
 {% block content %}
 <div class="card">
-  <h1>⏳ Ariza tasdiqlashini kutmoqda</h1>
-  <p>Assalomu alaykum, {{ user.first_name }}. Sizning arizangiz administrator tomonidan ko‘rib chiqilishi kerak.</p>
-  <p class="muted">Tasdiqlangach, tizimga kirib botdagi kabi barcha xizmatlardan foydalanasiz.</p>
-  {% if user.status == 'rejected' %}<div class="flash error">Afsus, arizangiz rad etildi.</div>{% endif %}
-  <a class="btn secondary" href="{{ url_for('index') }}">Bosh sahifaga qaytish</a>
+  <div class="eyebrow">Ariza holati</div>
+  <h1>Ko‘rib chiqilmoqda</h1>
+  <p class="lead">{{ user.first_name }} {{ user.last_name }}, sizning arizangiz administrator tomonidan tasdiqlanishi kutilmoqda.</p>
+  <div class="divider"></div>
+  <p class="muted">Tasdiqlangach, barcha xizmatlardan foydalanishingiz mumkin bo‘ladi.</p>
+  {% if user.status == 'rejected' %}<div class="flash error">Afsus, arizangiz rad etildi. Qayta ro‘yxatdan o‘ting yoki administrator bilan bog‘laning.</div>{% endif %}
+  <a class="btn ghost" href="{{ url_for('index') }}">Bosh sahifaga qaytish</a>
 </div>
 {% endblock %}

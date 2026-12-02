@@ -1,16 +1,19 @@
-{% extends "base.html" %}
+{% extends "admin/base_admin.html" %}
 {% block title %}Dorilar{% endblock %}
+{% block crumb %}Dorilar{% endblock %}
 {% block content %}
 <div class="card">
-  <h1>💊 Dorilar</h1>
-  <div class="actions">
+  <div class="eyebrow">Katalog</div>
+  <h1>Dorilar</h1>
+  <div class="actions" style="margin:14px 0">
     {% for key, name in companies.items() %}
       <a class="btn small secondary" href="{{ url_for('admin_drugs', company=key) }}">{{ name }}</a>
     {% endfor %}
   </div>
-  <a class="btn" href="{{ url_for('admin_drug_form', company=company) }}">➕ Dori qo‘shish</a>
+  <a class="btn" href="{{ url_for('admin_drug_form', company=company) }}">Yangi dori qo‘shish</a>
+  <div class="admin-table-wrap" style="margin-top:18px">
   <table>
-    <thead><tr><th>Nomi</th><th>Birligi</th><th>Narxi</th><th></th></tr></thead>
+    <thead><tr><th>Nomi</th><th>Birligi</th><th>Narxi</th><th>Amallar</th></tr></thead>
     <tbody>
     {% for d in drugs %}
       <tr>
@@ -18,9 +21,9 @@
         <td>{{ '{:,.0f}'.format(d.price).replace(',', ' ') }}</td>
         <td>
           <div class="actions">
-            <a class="btn small secondary" href="{{ url_for('admin_drug_form', drug_id=d.id) }}">✏️</a>
-            <form method="post" action="{{ url_for('admin_drug_delete', drug_id=d.id) }}" onsubmit="return confirm('O‘chirilsinmi?')">
-              <button class="btn small danger">🗑</button>
+            <a class="btn small secondary" href="{{ url_for('admin_drug_form', drug_id=d.id) }}">Tahrirlash</a>
+            <form method="post" action="{{ url_for('admin_drug_delete', drug_id=d.id) }}" onsubmit="return confirm('Dorini o‘chirish?')">
+              <button class="btn small danger">O‘chirish</button>
             </form>
           </div>
         </td>
@@ -30,5 +33,6 @@
     {% endfor %}
     </tbody>
   </table>
+  </div>
 </div>
 {% endblock %}

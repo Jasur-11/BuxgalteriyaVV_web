@@ -2,11 +2,15 @@
 {% block title %}Admin kirish{% endblock %}
 {% block content %}
 <div class="card">
-  <h1>👨‍💼 Admin panel</h1>
+  <div class="eyebrow">Boshqaruv</div>
+  <h1>Administrator kirishi</h1>
+  <p class="muted">Foydalanuvchilar, dorilar va hujjat sozlamalarini boshqarish uchun parolni kiriting.</p>
   <form method="post">
     <label>Admin paroli</label>
-    <input name="password" type="password" required>
-    <button type="submit">Kirish</button>
+    <input name="password" type="password" required autocomplete="current-password">
+    <button class="btn" type="submit">Panelga kirish</button>
   </form>
+  <div class="divider"></div>
+  <a class="muted" href="{{ url_for('index') }}">Ilovaga qaytish</a>
 </div>
 {% endblock %}
