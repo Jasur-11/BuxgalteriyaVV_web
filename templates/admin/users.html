@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Foydalanuvchilar{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>👥 Foydalanuvchilar</h1>
+  <div class="actions">
+    <a class="btn small secondary" href="{{ url_for('admin_users') }}">Hammasi</a>
+    <a class="btn small secondary" href="{{ url_for('admin_users', status='pending') }}">Kutilmoqda</a>
+    <a class="btn small secondary" href="{{ url_for('admin_users', status='approved') }}">Tasdiqlangan</a>
+    <a class="btn small secondary" href="{{ url_for('admin_users', status='rejected') }}">Rad etilgan</a>
+  </div>
+  <table>
+    <thead><tr><th>Foydalanuvchi</th><th>Telefon</th><th>Kompaniya</th><th>Holat</th><th></th></tr></thead>
+    <tbody>
+    {% for u in users %}
+      <tr>
+        <td>{{ u.first_name }} {{ u.last_name }}</td>
+        <td>{{ u.phone }}</td>
+        <td>{{ companies[u.company] or '—' }}</td>
+        <td><span class="pill {{ u.status }}">{{ u.status }}</span></td>
+        <td>
+          <div class="actions">
+            <form method="post" action="{{ url_for('admin_user_status', user_id=u.id, status='approved') }}">
+              <input type="hidden" name="back" value="{{ status }}"><button class="btn small">✅</button>
+            </form>
+            <form method="post" action="{{ url_for('admin_user_status', user_id=u.id, status='rejected') }}">
+              <input type="hidden" name="back" value="{{ status }}"><button class="btn small danger">❌</button>
+            </form>
+            <form method="post" action="{{ url_for('admin_user_company', user_id=u.id) }}">
+              <select name="company" onchange="this.form.submit()" style="padding:6px;font-size:12px">
+                {% for key, name in companies.items() %}
+                  <option value="{{ key }}" {% if key == u.company %}selected{% endif %}>{{ key }}</option>
+                {% endfor %}
+              </select>
+            </form>
+            <form method="post" action="{{ url_for('admin_user_delete', user_id=u.id) }}" onsubmit="return confirm('O‘chirilsinmi?')">
+              <button class="btn small danger">🗑</button>
+            </form>
+          </div>
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="5" class="muted">Foydalanuvchilar yo‘q.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

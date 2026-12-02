@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Shartnoma yaratish{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>📄 Shartnoma yaratish</h1>
+  <p class="muted">Raqam va sana avtomatik qo‘yiladi (admin sozlamalariga qarab).</p>
+  <form method="post">
+    <label>Kompaniya</label>
+    <select name="company" id="company" required>
+      {% for key, name in companies.items() %}
+        <option value="{{ key }}" {% if key == company %}selected{% endif %}>{{ name }}</option>
+      {% endfor %}
+    </select>
+    <div class="row">
+      <div><label>Raqam</label><input value="{{ number }}" disabled></div>
+      <div><label>Sana</label><input value="{{ date }}" disabled></div>
+    </div>
+    <label>🏢 Firma nomi</label>
+    <input name="firma" required>
+    <label>🔢 STIR (INN)</label>
+    <input name="inn" required>
+    <button type="submit">✅ Yaratish va yuklab olish</button>
+  </form>
+</div>
+{% endblock %}

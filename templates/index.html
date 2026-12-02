@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Bosh sahifa{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Assalomu alaykum 👋</h1>
+  <p>BuxgalteriyaVV tizimiga xush kelibsiz. Bu yerdan shartnoma va spetsifikatsiya hujjatlarini yaratishingiz, dorilar ro‘yxatini ko‘rishingiz mumkin.</p>
+  <p class="muted">Ro‘yxatdan o‘tgandan so‘ng administrator tasdiqlaguncha kutishingiz kerak — xuddi Telegram botdagidek.</p>
+  <a class="btn" href="{{ url_for('register') }}">Ro‘yxatdan o‘tish</a>
+  <a class="btn secondary" href="{{ url_for('login') }}">Tizimga kirish</a>
+</div>
+{% endblock %}

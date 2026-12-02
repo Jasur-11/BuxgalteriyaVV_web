@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Sozlamalar{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>⚙️ Sozlamalar</h1>
+  <div class="actions">
+    {% for key, name in companies.items() %}
+      <a class="btn small secondary" href="{{ url_for('admin_settings', company=key) }}">{{ name }}</a>
+    {% endfor %}
+  </div>
+  <h2>{{ companies[company] }}</h2>
+  <form method="post">
+    <label>Shartnoma raqami (masalan: 190/26)</label>
+    <input name="prefix" value="{{ prefix }}" required>
+    <label>Spetsifikatsiya oxirgi raqami</label>
+    <input name="spek" type="number" value="{{ spek_number }}" required>
+    <label>Shartnoma sanasi</label>
+    <input name="date_mode" value="{{ date_mode }}" placeholder="auto yoki DD.MM.YYYY" required>
+    <p class="muted">"auto" — bugungi kun, yoki aniq sana (masalan: 24.09.2026).</p>
+    <button type="submit">Saqlash</button>
+  </form>
+</div>
+{% endblock %}

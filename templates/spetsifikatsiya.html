@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Spetsifikatsiya yaratish{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>📊 Spetsifikatsiya yaratish</h1>
+  <form method="post" id="specForm">
+    <label>Kompaniya</label>
+    <select name="company" required onchange="location.href='{{ url_for('spetsifikatsiya') }}?company='+this.value">
+      {% for key, name in companies.items() %}
+        <option value="{{ key }}" {% if key == company %}selected{% endif %}>{{ name }}</option>
+      {% endfor %}
+    </select>
+    <h3>Dorilar</h3>
+    {% if drugs %}
+      {% for d in drugs %}
+        <div class="row" style="align-items:center;border-bottom:1px solid #edf0f5;padding:8px 0">
+          <div style="flex:3">{{ d.name }}</div>
+          <div style="flex:2" class="muted">{{ '{:,.0f}'.format(d.price).replace(',', ' ') }} so‘m / {{ d.unit }}</div>
+          <div style="flex:1"><input type="number" step="any" min="0" name="qty_{{ d.id }}" placeholder="0" style="padding:8px"></div>
+        </div>
+      {% endfor %}
+      <button type="submit">✅ Yaratish va yuklab olish</button>
+    {% else %}
+      <p class="muted">Bu kompaniya uchun dorilar yo‘q. Avval admin paneldan qo‘shing.</p>
+    {% endif %}
+  </form>
+</div>
+{% endblock %}

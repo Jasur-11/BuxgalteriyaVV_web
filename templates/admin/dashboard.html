@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Admin panel{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>👨‍💼 Admin panel</h1>
+  <div class="row">
+    <div class="card"><h3>{{ counts.get('pending', 0) }}</h3><p class="muted">⏳ Kutilmoqda</p></div>
+    <div class="card"><h3>{{ counts.get('approved', 0) }}</h3><p class="muted">✅ Tasdiqlangan</p></div>
+    <div class="card"><h3>{{ counts.get('rejected', 0) }}</h3><p class="muted">❌ Rad etilgan</p></div>
+  </div>
+  <div class="row">
+    <div class="card"><h3>{{ contracts }}</h3><p class="muted">📄 Shartnoma</p></div>
+    <div class="card"><h3>{{ speks }}</h3><p class="muted">📊 Spetsifikatsiya</p></div>
+  </div>
+</div>
+<div class="menu-grid">
+  <a href="{{ url_for('admin_users') }}"><span>👥</span> Foydalanuvchilar</a>
+  <a href="{{ url_for('admin_drugs') }}"><span>💊</span> Dorilar</a>
+  <a href="{{ url_for('admin_settings') }}"><span>⚙️</span> Sozlamalar</a>
+  <a href="{{ url_for('admin_contracts') }}"><span>📄</span> Shartnomalar</a>
+  <a href="{{ url_for('admin_speks') }}"><span>📊</span> Spetsifikatsiyalar</a>
+</div>
+{% endblock %}

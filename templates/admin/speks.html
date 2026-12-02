@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Spetsifikatsiyalar{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>📊 Spetsifikatsiyalar</h1>
+  <table>
+    <thead><tr><th>№</th><th>Kompaniya</th><th>Foydalanuvchi</th><th>Jami</th><th>PDF</th></tr></thead>
+    <tbody>
+    {% for s in speks %}
+      <tr>
+        <td>{{ s.number }}</td>
+        <td>{{ companies[s.company] }}</td>
+        <td>{{ s.user_name }}</td>
+        <td>{{ '{:,.0f}'.format(s.total).replace(',', ' ') }}</td>
+        <td><a href="{{ url_for('download_spek', spek_id=s.id) }}">⬇️</a></td>
+      </tr>
+    {% else %}
+      <tr><td colspan="5" class="muted">Spetsifikatsiya yo‘q.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

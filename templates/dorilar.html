@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Dorilar{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>💊 {{ companies[company] }} dorilari</h1>
+  {% if drugs %}
+    <table>
+      <thead><tr><th>Nomi</th><th>Birligi</th><th>Narxi</th></tr></thead>
+      <tbody>
+      {% for d in drugs %}
+        <tr>
+          <td>{{ d.name }}</td>
+          <td>{{ d.unit }}</td>
+          <td>{{ '{:,.0f}'.format(d.price).replace(',', ' ') }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="muted">Bu kompaniya uchun dorilar ro‘yxati bo‘sh.</p>
+  {% endif %}
+  <a class="btn secondary" href="{{ url_for('dorilar') }}">Orqaga</a>
+</div>
+{% endblock %}

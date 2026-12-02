@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Admin kirish{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>👨‍💼 Admin panel</h1>
+  <form method="post">
+    <label>Admin paroli</label>
+    <input name="password" type="password" required>
+    <button type="submit">Kirish</button>
+  </form>
+</div>
+{% endblock %}

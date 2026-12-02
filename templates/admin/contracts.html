@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Shartnomalar{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>📄 Shartnomalar</h1>
+  <form method="get">
+    <label>INN bo‘yicha qidirish</label>
+    <input name="inn" value="{{ inn }}" placeholder="INN">
+    <button type="submit">Qidirish</button>
+  </form>
+  <table>
+    <thead><tr><th>Raqam</th><th>Firma</th><th>INN</th><th>Sana</th><th>PDF</th></tr></thead>
+    <tbody>
+    {% for c in contracts %}
+      <tr>
+        <td>{{ c.number }}</td><td>{{ c.firma }}</td><td>{{ c.inn }}</td><td>{{ c.date }}</td>
+        <td><a href="{{ url_for('download_contract', contract_id=c.id) }}">⬇️</a></td>
+      </tr>
+    {% else %}
+      <tr><td colspan="5" class="muted">Shartnoma topilmadi.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Kirish{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Tizimga kirish</h1>
+  <form method="post">
+    <label>Telefon raqami</label>
+    <input name="phone" required placeholder="+998 90 123 45 67">
+    <label>Parol</label>
+    <input name="password" type="password" required>
+    <button type="submit">Kirish</button>
+  </form>
+  <p class="muted">Hali ro‘yxatdan o‘tmaganmisiz? <a href="{{ url_for('register') }}">Ro‘yxatdan o‘ting</a></p>
+</div>
+{% endblock %}

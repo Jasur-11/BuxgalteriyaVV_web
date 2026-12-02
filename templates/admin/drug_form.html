@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{% if drug %}Dori tahrirlash{% else %}Yangi dori{% endif %}{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>{% if drug %}✏️ {{ drug.name }}{% else %}➕ Yangi dori{% endif %}</h1>
+  <form method="post">
+    <label>Nomi</label>
+    <input name="name" value="{{ drug.name if drug else '' }}" required>
+    <label>O‘lchov birligi</label>
+    <input name="unit" value="{{ drug.unit if drug else 'упак' }}" required>
+    <label>Narxi (QQS bilan)</label>
+    <input name="price" type="number" step="any" value="{{ drug.price if drug else '' }}" required>
+    <button type="submit">Saqlash</button>
+  </form>
+  <a class="btn secondary" href="{{ url_for('admin_drugs', company=drug.company if drug else company) }}">Orqaga</a>
+</div>
+{% endblock %}

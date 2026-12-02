@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Dorilar{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>🏢 Qaysi kompaniya dorilarini ko‘rasiz?</h1>
+  {% for key, name in companies.items() %}
+    <a class="btn secondary" href="{{ url_for('dorilar_company', company=key) }}">{{ name }}</a>
+  {% endfor %}
+</div>
+{% endblock %}

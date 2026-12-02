@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Dorilar{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>💊 Dorilar</h1>
+  <div class="actions">
+    {% for key, name in companies.items() %}
+      <a class="btn small secondary" href="{{ url_for('admin_drugs', company=key) }}">{{ name }}</a>
+    {% endfor %}
+  </div>
+  <a class="btn" href="{{ url_for('admin_drug_form', company=company) }}">➕ Dori qo‘shish</a>
+  <table>
+    <thead><tr><th>Nomi</th><th>Birligi</th><th>Narxi</th><th></th></tr></thead>
+    <tbody>
+    {% for d in drugs %}
+      <tr>
+        <td>{{ d.name }}</td><td>{{ d.unit }}</td>
+        <td>{{ '{:,.0f}'.format(d.price).replace(',', ' ') }}</td>
+        <td>
+          <div class="actions">
+            <a class="btn small secondary" href="{{ url_for('admin_drug_form', drug_id=d.id) }}">✏️</a>
+            <form method="post" action="{{ url_for('admin_drug_delete', drug_id=d.id) }}" onsubmit="return confirm('O‘chirilsinmi?')">
+              <button class="btn small danger">🗑</button>
+            </form>
+          </div>
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="4" class="muted">Ro‘yxat bo‘sh.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

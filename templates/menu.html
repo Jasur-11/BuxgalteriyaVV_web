@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Menyu{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Asosiy menyu</h1>
+  <p class="muted">{{ user.first_name }} {{ user.last_name }} · {{ companies[user.company] }}</p>
+</div>
+<div class="menu-grid">
+  <a href="{{ url_for('shartnoma') }}"><span>📄</span> Shartnoma yaratish</a>
+  <a href="{{ url_for('spetsifikatsiya') }}"><span>📊</span> Spetsifikatsiya yaratish</a>
+  <a href="{{ url_for('dorilar') }}"><span>💊</span> Dorilar</a>
+</div>
+{% endblock %}
